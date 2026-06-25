@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://ct8lpu82yolyd"]
+
+[ext_resource type="Script" uid="uid://ptur7qvcmpde" path="res://title_screen.gd" id="1_ak2if"]
+[ext_resource type="Texture2D" uid="uid://blpptrpvb8k7k" path="res://cenario/capaAbertura.png" id="1_v6p8y"]
+[ext_resource type="FontFile" uid="uid://cf4a7n0bc8lkb" path="res://fonte/EurostileExtendedBlack.ttf" id="3_05l2w"]
+[ext_resource type="AudioStream" uid="uid://bpreqrgn1njtw" path="res://musicas/Can_t-Get-Over-KASINO.ogg" id="4_hafda"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tpml5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_05l2w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xfn3p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jqemp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hafda"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_skmiq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_013yr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8vmu4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rhgbh"]
+
+[node name="TitleScreen" type="Control" unique_id=1219007247]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ak2if")
+
+[node name="background" type="TextureRect" parent="." unique_id=504178027]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_v6p8y")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=85682502]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -380.0
+offset_right = 150.0
+offset_bottom = -165.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="start" type="Button" parent="VBoxContainer" unique_id=1722240433]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_05l2w")
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="credits" type="Button" parent="VBoxContainer" unique_id=214986272]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_05l2w")
+theme_override_font_sizes/font_size = 30
+text = "Credits"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=1339735592]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_05l2w")
+theme_override_font_sizes/font_size = 30
+text = "Quit Game"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1801604644]
+layout_mode = 0
+offset_left = 1607.0
+offset_top = 943.0
+offset_right = 1885.0
+offset_bottom = 1034.0
+
+[node name="BtnAnterior" type="Button" parent="HBoxContainer" unique_id=278609618]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tpml5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_05l2w")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_xfn3p")
+text = "⏮"
+
+[node name="BtnVolume" type="Button" parent="HBoxContainer" unique_id=323196425]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jqemp")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hafda")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_skmiq")
+text = "🔊"
+
+[node name="BtnProxima" type="Button" parent="HBoxContainer" unique_id=1152131280]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxEmpty_013yr")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8vmu4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rhgbh")
+text = "⏭"
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1593672338]
+stream = ExtResource("4_hafda")
+
+[node name="LabelMusica" type="Label" parent="." unique_id=586708392]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -358.0
+offset_top = 395.0
+offset_right = -37.0
+offset_bottom = 411.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_05l2w")
+horizontal_alignment = 1
+
+[node name="PopupCreditos" type="AcceptDialog" parent="." unique_id=47044049]
+title = "Creditos"
+position = Vector2i(300, 300)
+dialog_text = "Desenvolvimento:
+João
+
+Programação:
+João
+
+Arte:
+João
+
+Músicas:
+Autores Originais
+
+Godot Engine"
+
+[connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnAnterior" to="." method="_on_btn_anterior_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnVolume" to="." method="_on_btn_volume_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnProxima" to="." method="_on_btn_proxima_pressed"]

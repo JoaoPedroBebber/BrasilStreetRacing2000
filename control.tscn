@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dximg3wuy6css"]
+
+[ext_resource type="Texture2D" uid="uid://blpptrpvb8k7k" path="res://cenario/capaAbertura.png" id="1_0fbet"]
+
+[sub_resource type="Theme" id="Theme_62e2m"]
+
+[node name="Control" type="Control" unique_id=343709917]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="TextureRect" parent="." unique_id=1827996314]
+layout_mode = 0
+offset_right = 798.0
+offset_bottom = 300.0
+texture = ExtResource("1_0fbet")
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1932429038]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1198269996]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=916092596]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=949537154]
+layout_mode = 2
+
+[node name="start" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1747931804]
+layout_mode = 2
+theme = SubResource("Theme_62e2m")
+
+[node name="creditos" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=585407841]
+layout_mode = 2
+
+[node name="quit game" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1746209764]
+layout_mode = 2
+
+[node name="mochi" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=163510661]
+layout_mode = 2

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bsghfqrh73qm3"]
+
+[ext_resource type="Texture2D" uid="uid://blpptrpvb8k7k" path="res://cenario/capaAbertura.png" id="1_yqeox"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vjb58"]
+texture = ExtResource("1_yqeox")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_con2f"]
+bg_color = Color(0.57254905, 0.6117647, 0.57254905, 0.39607844)
+
+[node name="Menu" type="Control" unique_id=1106193986]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1944290532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_vjb58")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1337868813]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -68.75
+offset_top = -127.5
+offset_right = 68.75
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1419427219]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+text = "Start"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=65399243]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+text = "Opções"
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1797596296]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+text = "Sair"

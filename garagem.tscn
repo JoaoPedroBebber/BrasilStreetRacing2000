@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bq7obyxk7b0nx"]
+
+[ext_resource type="Texture2D" uid="uid://pemyw1jfs775" path="res://cenario/garagem.png" id="1_mj1b3"]
+[ext_resource type="Script" uid="uid://chgo8rlojgcsk" path="res://garagem.gd" id="1_xljj5"]
+[ext_resource type="FontFile" uid="uid://cf4a7n0bc8lkb" path="res://fonte/EurostileExtendedBlack.ttf" id="3_xljj5"]
+
+[node name="Control" type="Control" unique_id=890316665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xljj5")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1117384830]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_mj1b3")
+expand_mode = 2
+
+[node name="carro" type="TextureRect" parent="." unique_id=1398785853]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -589.0
+offset_top = -266.0
+offset_right = 589.0
+offset_bottom = 348.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1746447932]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -370.5
+offset_top = -190.0
+offset_right = 370.5
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="BtnAnterior" type="Button" parent="HBoxContainer" unique_id=1604878399]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 118
+text = "◀"
+
+[node name="BtnSelecionar" type="Button" parent="HBoxContainer" unique_id=1791997294]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 40
+text = "Selecionar "
+
+[node name="BtnProximo" type="Button" parent="HBoxContainer" unique_id=1922984493]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 118
+text = "▶"
+
+[node name="nomeCarro" type="Label" parent="." unique_id=119888234]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -241.0
+offset_top = 170.0
+offset_right = 241.0
+offset_bottom = 298.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btnMenu" type="Button" parent="." unique_id=2058000224]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 47.0
+offset_right = 461.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 39
+text = "◀ Voltar ao menu"
+
+[node name="EscolhaCarro" type="Label" parent="." unique_id=1992683401]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.0
+offset_top = 27.0
+offset_right = 254.0
+offset_bottom = 155.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 44
+text = "Escolha seu carro"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1144978099]
+layout_mode = 0
+offset_left = 1305.0
+offset_top = 69.0
+offset_right = 1884.0
+offset_bottom = 140.0
+theme_override_fonts/font = ExtResource("3_xljj5")
+theme_override_font_sizes/font_size = 27
+text = "Instruções: 
+Seta para cima: Troca de Marcha "
+
+[connection signal="pressed" from="HBoxContainer/BtnAnterior" to="." method="_on_btn_anterior_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnSelecionar" to="." method="_on_btn_selecionar_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnProximo" to="." method="_on_btn_proximo_pressed"]
+[connection signal="pressed" from="btnMenu" to="." method="_on_btn_menu_pressed"]

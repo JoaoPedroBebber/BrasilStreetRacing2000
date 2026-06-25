@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://do4to4jl2xdh8"]
+
+[ext_resource type="Script" uid="uid://p6kw6vck7bto" path="res://game.gd" id="1_fc0e3"]
+[ext_resource type="Script" uid="uid://dois51jl3h64c" path="res://player.gd" id="3_eow3j"]
+[ext_resource type="Texture2D" uid="uid://cfqe6jdt26e02" path="res://cenario/semaforoAmarelo.png" id="3_j5wjh"]
+[ext_resource type="Script" uid="uid://cagard1dc0e3j" path="res://semaforo.gd" id="4_vef74"]
+[ext_resource type="Script" uid="uid://b15rfksy6b3k3" path="res://oponente.gd" id="5_j5wjh"]
+[ext_resource type="Texture2D" uid="uid://caql8a747m6ky" path="res://cenario/painel.png" id="6_hve3p"]
+[ext_resource type="Texture2D" uid="uid://t47tx7i54jwk" path="res://cenario/ponteiro.png" id="7_mfdv2"]
+[ext_resource type="Script" uid="uid://cleqrdeo7iqus" path="res://ponteiro_rpm.gd" id="8_iotsf"]
+[ext_resource type="FontFile" uid="uid://cf4a7n0bc8lkb" path="res://fonte/EurostileExtendedBlack.ttf" id="9_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://nptfvtytbbkj" path="res://cenario/shiftVermelho.png" id="10_215e1"]
+[ext_resource type="Script" uid="uid://b6k7f232p0b00" path="res://shift_light.gd" id="11_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://hanpli6iorbl" path="res://cenario/shiftAmarelo.png" id="12_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://cbbn87ef1f3wt" path="res://cenario/shiftVerde.png" id="13_215e1"]
+[ext_resource type="Script" uid="uid://ds5r1ujsnilt8" path="res://LinhaChegada.gd" id="14_215e1"]
+[ext_resource type="Script" uid="uid://doy0jr53qmxbm" path="res://tela_fim_jogo.gd" id="15_7sc4i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wjh"]
+size = Vector2(5770, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vef74"]
+size = Vector2(5770, 8.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hve3p"]
+size = Vector2(4, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mfdv2"]
+size = Vector2(6, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_215e1"]
+size = Vector2(258, 102.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80cx4"]
+size = Vector2(252.5, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7sc4i"]
+size = Vector2(406.75012, 1066.2501)
+
+[node name="Jogo" type="Node2D" unique_id=1048226514]
+position = Vector2(846, -321)
+script = ExtResource("1_fc0e3")
+
+[node name="Pista1" type="TextureRect" parent="." unique_id=897819493]
+offset_left = -841.0
+offset_top = 333.0
+offset_right = 1079.0
+offset_bottom = 1396.0
+
+[node name="Pista2" type="TextureRect" parent="." unique_id=445644253]
+offset_left = 1076.0
+offset_top = 332.0
+offset_right = 2996.0
+offset_bottom = 1395.0
+
+[node name="Pista3" type="TextureRect" parent="." unique_id=1324147289]
+offset_left = 2997.0
+offset_top = 332.0
+offset_right = 4917.0
+offset_bottom = 1395.0
+
+[node name="Semaforo" type="TextureRect" parent="." unique_id=88507654]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -399.0
+offset_top = 591.0
+offset_right = 582.0
+offset_bottom = 1111.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_j5wjh")
+script = ExtResource("4_vef74")
+
+[node name="limites" type="StaticBody2D" parent="." unique_id=1931767125]
+position = Vector2(0.00012207031, 3.0517578e-05)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="faixa superior" type="CollisionShape2D" parent="limites" unique_id=1309074521]
+position = Vector2(2039, 1213.5)
+shape = SubResource("RectangleShape2D_j5wjh")
+
+[node name="faixa inferior" type="CollisionShape2D" parent="limites" unique_id=534854498]
+position = Vector2(2039, 1388.75)
+shape = SubResource("RectangleShape2D_vef74")
+
+[node name="inicio mapa" type="CollisionShape2D" parent="limites" unique_id=1130637546]
+position = Vector2(-848, 861)
+shape = SubResource("RectangleShape2D_hve3p")
+
+[node name="fim mapa" type="CollisionShape2D" parent="limites" unique_id=1070498510]
+position = Vector2(4927, 861)
+shape = SubResource("RectangleShape2D_mfdv2")
+
+[node name="oponente" type="CharacterBody2D" parent="." unique_id=293120882]
+position = Vector2(-148, -509)
+script = ExtResource("5_j5wjh")
+
+[node name="Sprite2D" type="Sprite2D" parent="oponente" unique_id=247499592]
+position = Vector2(-512.125, 1661.375)
+scale = Vector2(0.5468981, 0.63075924)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="oponente" unique_id=1928252171]
+position = Vector2(-516, 1659.125)
+shape = SubResource("RectangleShape2D_215e1")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1505310867]
+position = Vector2(-665, 1286)
+script = ExtResource("3_eow3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1659854866]
+position = Vector2(0, -68)
+scale = Vector2(0.6004431, 0.7357724)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1773971658]
+shape = SubResource("RectangleShape2D_80cx4")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1852614569]
+position = Vector2(780, -431)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=903409068]
+
+[node name="painel" type="Control" parent="CanvasLayer" unique_id=2092197891]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FundoPainel" type="TextureRect" parent="CanvasLayer/painel" unique_id=2065199041]
+layout_mode = 0
+offset_left = -167.0
+offset_top = -19.0
+offset_right = 502.0
+offset_bottom = 354.0
+texture = ExtResource("6_hve3p")
+
+[node name="ponteiroRPM" type="Sprite2D" parent="CanvasLayer/painel" unique_id=181171695]
+position = Vector2(167, 169)
+scale = Vector2(1.0534381, 0.9524129)
+texture = ExtResource("7_mfdv2")
+script = ExtResource("8_iotsf")
+
+[node name="Labelmarcha" type="Label" parent="CanvasLayer" unique_id=2021938384]
+offset_left = 436.0
+offset_top = 178.0
+offset_right = 478.0
+offset_bottom = 230.0
+theme_override_fonts/font = ExtResource("9_lc2xo")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="shiftLight" type="TextureRect" parent="CanvasLayer" unique_id=1629421330]
+offset_left = -140.0
+offset_top = -86.0
+offset_right = 832.0
+offset_bottom = 462.0
+texture = ExtResource("10_215e1")
+script = ExtResource("11_mfdv2")
+img_vermelha = ExtResource("10_215e1")
+img_amarela = ExtResource("12_lc2xo")
+img_verde = ExtResource("13_215e1")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1125800365]
+position = Vector2(3277.375, 852.12476)
+scale = Vector2(0.99999946, 0.99999946)
+script = ExtResource("14_215e1")
+
+[node name="LinhaChegada" type="CollisionShape2D" parent="Area2D" unique_id=121045272]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_7sc4i")
+
+[node name="FimJogo" type="CanvasLayer" parent="." unique_id=1986443921]
+
+[node name="TelaFimJogo" type="Control" parent="FimJogo" unique_id=272969717]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 3936.0
+offset_top = 337.0
+offset_right = 4315.0
+offset_bottom = 828.0
+script = ExtResource("15_7sc4i")
+
+[node name="Label" type="Label" parent="FimJogo/TelaFimJogo" unique_id=594271960]
+layout_mode = 0
+offset_right = 385.0
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("9_lc2xo")
+theme_override_font_sizes/font_size = 38
+text = "Você venceu !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnSair" type="Button" parent="FimJogo/TelaFimJogo" unique_id=1753895224]
+layout_mode = 0
+offset_top = 304.0
+offset_right = 380.0
+offset_bottom = 335.0
+theme_override_fonts/font = ExtResource("9_lc2xo")
+theme_override_font_sizes/font_size = 22
+text = "Sair do Jogo"
+
+[connection signal="pressed" from="FimJogo/TelaFimJogo/BtnSair" to="FimJogo/TelaFimJogo" method="_on_btn_sair_pressed"]

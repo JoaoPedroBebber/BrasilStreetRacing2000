@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://c5b135i622d1a"]
+
+[ext_resource type="Texture2D" uid="uid://dr4pe5bodki06" path="res://cenario/escolha de pista.png" id="1_t6vec"]
+[ext_resource type="Script" uid="uid://canfs75sqvktm" path="res://selecao_pista.gd" id="1_v2kum"]
+[ext_resource type="FontFile" uid="uid://cf4a7n0bc8lkb" path="res://fonte/EurostileExtendedBlack.ttf" id="3_g7yfa"]
+
+[node name="Control" type="Control" unique_id=480663079]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v2kum")
+
+[node name="background" type="TextureRect" parent="." unique_id=972895132]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_t6vec")
+
+[node name="pista" type="TextureRect" parent="." unique_id=1929898684]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -589.0
+offset_top = -293.0
+offset_right = 589.0
+offset_bottom = 321.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1375068900]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -370.5
+offset_top = -190.0
+offset_right = 370.5
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="BtnAnterior" type="Button" parent="HBoxContainer" unique_id=1610997437]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g7yfa")
+theme_override_font_sizes/font_size = 118
+text = "◀"
+
+[node name="BtnSelecionar" type="Button" parent="HBoxContainer" unique_id=2098282174]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g7yfa")
+theme_override_font_sizes/font_size = 40
+text = "Selecionar "
+
+[node name="BtnProximo" type="Button" parent="HBoxContainer" unique_id=1046503230]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_g7yfa")
+theme_override_font_sizes/font_size = 118
+text = "▶"
+
+[node name="nomePista" type="Label" parent="." unique_id=732359262]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -241.0
+offset_top = 141.0
+offset_right = 241.0
+offset_bottom = 269.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_g7yfa")
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btnMenu" type="Button" parent="." unique_id=1804224662]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 47.0
+offset_right = 461.0
+offset_bottom = 108.0
+theme_override_fonts/font = ExtResource("3_g7yfa")
+theme_override_font_sizes/font_size = 39
+text = "◀ Voltar a Garagem"
+
+[node name="EscolhaPista" type="Label" parent="." unique_id=1574200726]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.0
+offset_top = 27.0
+offset_right = 254.0
+offset_bottom = 155.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_g7yfa")
+theme_override_font_sizes/font_size = 44
+text = "Escolha a Pista"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="HBoxContainer/BtnAnterior" to="." method="_on_btn_anterior_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnSelecionar" to="." method="_on_btn_selecionar_pressed"]
+[connection signal="pressed" from="HBoxContainer/BtnProximo" to="." method="_on_btn_proximo_pressed"]
+[connection signal="pressed" from="btnMenu" to="." method="_on_btn_menu_pressed"]
